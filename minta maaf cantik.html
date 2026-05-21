@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minta Maaf Buat Cantik ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            background-color: #ffe6e6;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(214, 214, 214, 0.49);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        h1 {
+            color: #d63031;
+            font-size: 26px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+        .btn-container {
+            position: relative;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button {
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #yesBtn {
+            background-color: #2ed573;
+            color: white;
+            left: 15%;
+        }
+        #noBtn {
+            background-color: #ff4757;
+            color: white;
+            right: 15%;
+        }
+        .falling-photo {
+            position: absolute;
+            top: -100px;
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            pointer-events: none;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Please maafin aku ee Cantik 🥺❤️</h1>
+    
+    <div class="btn-container">
+        <button id="yesBtn" onclick="maafDiterima()">Yes</button>
+        <button id="noBtn" onmouseover="kabur()" onclick="kabur()">No</button>
+    </div>
+</div>
+
+<script>
+    // Link foto sudah diperbaiki ke format direct link yang bersih
+    const DAFTAR_FOTO = [
+        "https://i.postimg.cc/mctsy3L6/IMG-20260521-WA0122.jpg",
+        "https://i.postimg.cc/R3NBL1Sp/IMG-20260521-WA0123.jpg",
+        "https://i.postimg.cc/Lqnp3k9C/IMG-20260521-WA0124.jpg"
+    ];
+
+    function kabur() {
+        const noBtn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+
+    function maafDiterima() {
+        document.querySelector('h1').innerHTML = "Terimakasihh la Maafke aku Cantik! Btw ini aku bikin dewek ee adrian yang bikin. 🥰<br>I Love You! ❤️";
+        
+        document.getElementById('yesBtn').style.style.display = 'none'; // Perbaikan double style jika ada, dipastikan aman:
+        document.getElementById('yesBtn').style.display = 'none';
+        document.getElementById('noBtn').style.display = 'none';
+
+        setInterval(hujanFoto, 150);
+    }
+
+    function hujanFoto() {
+        const foto = document.createElement('img');
+        
+        // Mengambil foto secara acak dari daftar agar lebih bervariasi
+        const fotoAcak = DAFTAR_FOTO[Math.floor(Math.random() * DAFTAR_FOTO.length)];
+        foto.src = fotoAcak;
+        
+        foto.classList.add('falling-photo');
+        foto.style.left = Math.random() * window.innerWidth + 'px';
+        
+        const ukuran = Math.random() * 40 + 60;
+        foto.style.width = ukuran + 'px';
+        foto.style.height = ukuran + 'px';
+        
+        foto.style.animationDuration = Math.random() * 2 + 2 + 's';
+        
+        document.body.appendChild(foto);
+        
+        setTimeout(() => {
+            foto.remove();
+        }, 4000);
+    }
+</script>
+
+</body>
+</html>
