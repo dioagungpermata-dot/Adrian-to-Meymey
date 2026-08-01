@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Animasi Interaktif</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+#box {
+    width: 100px;
+    height: 100px;
+    background: red;
+    position: relative;
+    margin: 50px auto;
+    border-radius: 10px;
+}
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.controls {
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h2>Pilih Animasi</h2>
+<div id="box"></div>
+<div class="controls">
+    <button onclick="startAnimation('move')">Gerak Kanan</button>
+    <button onclick="startAnimation('bounce')">Pantul</button>
+    <button onclick="startAnimation('rotate')">Putar</button>
+    <button onclick="startAnimation('color')">Ganti Warna</button>
+    <button onclick="stopAnimation()">Stop</button>
+</div>
+<script>
+let interval;
+let angle = 0;
+let pos = 0;
+let direction = 1;
+function stopAnimation() {
+    clearInterval(interval);
+}
+function startAnimation(type) {
+    stopAnimation();
+    const box = document.getElementById("box");
+    if (type === "move") {
+        interval = setInterval(() => {
+            pos += 2;
+            box.style.left = pos + "px";
+            if (pos > 300) pos = 0;
+        }, 10);
+    }
+    else if (type === "bounce") {
+        interval = setInterval(() => {
+            pos += direction * 3;
+            if (pos > 300 || pos < 0) direction *= -1;
+            box.style.left = pos + "px";
+        }, 10);
+    }
+    else if (type === "rotate") {
+        interval = setInterval(() => {
+            angle += 5;
+            box.style.transform = "rotate(" + angle + "deg)";
+        }, 50);
+    }
+    else if (type === "color") {
+        interval = setInterval(() => {
+            const r = Math.floor(Math.random() * 255);
+            const g = Math.floor(Math.random() * 255);
+            const b = Math.floor(Math.random() * 255);
+            box.style.background = `rgb(${r},${g},${b})`;
+        }, 300);
+    }
+}
+</script>
+</body>
+</html>
